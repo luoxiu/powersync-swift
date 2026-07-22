@@ -18,6 +18,13 @@ fully drained. On 1.14.4 the upload error latched for the whole connection, so
 Bear Days' family sync badge stayed on "Sync error" after sync had recovered,
 until the app was relaunched. Drop this backport when rebasing onto >= 1.15.0.
 
+Backported from upstream `700ded1` ("Only split sync lines on \\n", first released in
+1.15.1): `AsyncLineSequence` also ends a line at U+2028, U+2029 and U+0085, which the
+service sends unescaped inside JSON. One such character in any synced text and the line
+failed to parse on every retry, so the phone received nothing any more. Bear Days
+reproduces it in `SyncReproductionLocalStackE2ETests` T20. Drop this backport when
+rebasing onto >= 1.15.1.
+
 ## Maintaining
 
 ```bash
